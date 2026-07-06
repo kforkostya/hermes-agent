@@ -1,0 +1,20 @@
+# Trading-desk strategy parameters.
+# Copy to ${HERMES_HOME}/trading/strategy.yaml (usually ~/.hermes/trading/).
+#
+# The nightly review may tune values under params:, but risk_check.py clamps
+# every param to hard bounds compiled into the script — the learning loop can
+# never disable risk limits. See HARD_BOUNDS in scripts/risk_check.py.
+version: 1
+updated: 2026-07-06
+params:
+  max_position_pct: 10        # max % of equity in a single position (bounds 1-15)
+  min_cash_reserve_pct: 20    # % of equity always kept in cash (bounds 10-90)
+  max_open_positions: 4       # concurrent open positions (bounds 1-6)
+  max_daily_loss_pct: 3       # realized daily loss that halts trading (bounds 1-5)
+  max_trades_per_day: 3       # new entries per day (bounds 1-5)
+  min_confidence: 0.6         # skip trades below this thesis confidence (bounds 0.5-0.95)
+  bet_stake_hypothetical: 10  # fixed USD stake recorded per hypothetical Polymarket bet
+watchlist: [AAPL, MSFT, NVDA, SPY]
+focus: >-
+  Trend-following on liquid mega-caps; no entries on earnings days;
+  prefer sitting out over low-confidence trades.
